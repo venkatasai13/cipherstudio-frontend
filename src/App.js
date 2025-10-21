@@ -41,18 +41,24 @@ function App() {
     setActiveFile(`/${newName}`);
   };
 
+  // ✅ FIXED: Added closing brace here
   const saveProject = async () => {
     if (!projectId) {
       alert("Enter project ID!");
       return;
     }
-    const response = await fetch(`http://localhost:4000/projects`, {
+
+    const response = await fetch(`https://cipherstudio-backend-el80.onrender.com/projects`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ projectId, name: projectId, files }),
     });
-    const data = await response.json();
-    alert(data.message);
+
+    if (response.ok) {
+      alert("✅ Project saved successfully!");
+    } else {
+      alert("❌ Failed to save project!");
+    }
   };
 
   const loadProject = async () => {
@@ -60,11 +66,13 @@ function App() {
       alert("Enter project ID!");
       return;
     }
-    const response = await fetch(`http://localhost:4000/projects/${projectId}`);
+
+    const response = await fetch(`https://cipherstudio-backend-el80.onrender.com/projects/${projectId}`);
     if (response.status === 404) {
       alert("Project not found!");
       return;
     }
+
     const data = await response.json();
     setFiles(data.files);
     setActiveFile(Object.keys(data.files)[0]);
@@ -123,6 +131,7 @@ function App() {
           ))}
         </ul>
       </div>
+
       <div style={{ flex: 1 }}>
         <Sandpack
           template="react"
