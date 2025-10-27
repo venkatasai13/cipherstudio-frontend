@@ -1,0 +1,28 @@
+# CipherSchools Frontend
+
+## Project Overview
+This is the **frontend** of the CipherSchools assignment project.  
+It is built using **React.js** and connects to a **Node.js + Express backend** to display and manage data through APIs.
+
+## Tech Stack
+- React.js  
+- Tailwind CSS  
+- Axios (for API calls)  
+- React Router DOM  
+- Vercel (for deployment)
+
+## Features
+- Responsive and modern user interface  
+- API integration with backend  
+- Error handling and validation  
+- Dynamic content rendering  
+- Deployed live on Verce
+
+##  Live Demo
+[Click here to view the live project](https://cipherstudio-frontend.vercel.app/)
+
+##  How to Run Locally
+git clone https://github.com/venkatasai13/CipherSchools-Frontend.git
+cd CipherSchools-Frontend
+npm install
+npm start
